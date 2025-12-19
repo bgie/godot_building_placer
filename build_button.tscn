@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=3 uid="uid://dxpag32ve05m2"]
+
+[ext_resource type="Script" uid="uid://c5y36mn06gowk" path="res://build_button.gd" id="1_t1xej"]
+
+[sub_resource type="Gradient" id="Gradient_0xsru"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sbxe8"]
+gradient = SubResource("Gradient_0xsru")
+width = 96
+height = 96
+
+[sub_resource type="Gradient" id="Gradient_xtisr"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.7247917, 0.72479177, 0.7247917, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1k3h2"]
+gradient = SubResource("Gradient_xtisr")
+width = 96
+height = 96
+
+[sub_resource type="Gradient" id="Gradient_sbxe8"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.15487596, 0.154876, 0.15487596, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xtisr"]
+gradient = SubResource("Gradient_sbxe8")
+width = 96
+height = 96
+
+[node name="BuildButton" type="TextureButton"]
+toggle_mode = true
+texture_normal = SubResource("GradientTexture2D_sbxe8")
+texture_pressed = SubResource("GradientTexture2D_1k3h2")
+texture_hover = SubResource("GradientTexture2D_xtisr")
+stretch_mode = 0
+script = ExtResource("1_t1xej")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 96.0
+offset_bottom = 96.0

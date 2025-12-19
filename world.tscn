@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://baq0pc2ka6cl"]
+
+[ext_resource type="Texture2D" uid="uid://dg7j5ikfrrfk2" path="res://assets/maps/Gemini_Generated_Image_gznn3mgznn3mgznn.png" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bkj44ouimrprs" path="res://build_menu.tscn" id="2_fj7yv"]
+
+[node name="World" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("1_fj7yv")
+centered = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+limit_enabled = false
+limit_left = 0
+limit_top = 0
+limit_right = 384
+limit_bottom = 1392
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BuildMenu" parent="CanvasLayer" instance=ExtResource("2_fj7yv")]

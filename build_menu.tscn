@@ -1,0 +1,84 @@
+[gd_scene load_steps=14 format=3 uid="uid://bkj44ouimrprs"]
+
+[ext_resource type="Script" uid="uid://cw68q7fkepnnu" path="res://build_menu.gd" id="1_5cbh5"]
+[ext_resource type="Texture2D" uid="uid://yhc2t6t75dgc" path="res://assets/towers/towers.png" id="1_sbxe8"]
+[ext_resource type="Script" uid="uid://b8nrishlgtpyg" path="res://BuildingType.gd" id="2_ldsyu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdvmw"]
+atlas = ExtResource("1_sbxe8")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="Resource" id="Resource_ie7t2"]
+script = ExtResource("2_ldsyu")
+name = "Plain tower"
+icon = SubResource("AtlasTexture_wdvmw")
+size = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b8nrishlgtpyg"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldsyu"]
+atlas = ExtResource("1_sbxe8")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="Resource" id="Resource_wdvmw"]
+script = ExtResource("2_ldsyu")
+name = "Open tower"
+icon = SubResource("AtlasTexture_ldsyu")
+size = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b8nrishlgtpyg"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie7t2"]
+atlas = ExtResource("1_sbxe8")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="Resource" id="Resource_2tv5l"]
+script = ExtResource("2_ldsyu")
+name = "Wooden tower"
+icon = SubResource("AtlasTexture_ie7t2")
+size = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b8nrishlgtpyg"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2tv5l"]
+atlas = ExtResource("1_sbxe8")
+region = Rect2(192, 288, 96, 96)
+
+[sub_resource type="Resource" id="Resource_lx8gc"]
+script = ExtResource("2_ldsyu")
+name = "Mage tower"
+icon = SubResource("AtlasTexture_2tv5l")
+size = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b8nrishlgtpyg"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmrn4"]
+atlas = ExtResource("1_sbxe8")
+region = Rect2(288, 288, 96, 96)
+
+[sub_resource type="Resource" id="Resource_13x7u"]
+script = ExtResource("2_ldsyu")
+name = "Canon tower"
+icon = SubResource("AtlasTexture_wmrn4")
+size = Vector2i(2, 2)
+metadata/_custom_type_script = "uid://b8nrishlgtpyg"
+
+[node name="BuildMenu" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+script = ExtResource("1_5cbh5")
+buildings = Array[ExtResource("2_ldsyu")]([SubResource("Resource_ie7t2"), SubResource("Resource_wdvmw"), SubResource("Resource_2tv5l"), SubResource("Resource_lx8gc"), SubResource("Resource_13x7u")])
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+grow_vertical = 2
+theme_override_constants/separation = 0
